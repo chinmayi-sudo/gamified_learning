@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Gamify</title>
+    <style>
+        body { font-family: Arial; margin:0; padding:0; background:#f4f6f8; }
+        header { background:#4CAF50; color:#fff; padding:20px; text-align:center; }
+        nav { display:flex; justify-content:center; gap:20px; margin:20px 0; }
+        nav a { text-decoration:none; color:#4CAF50; font-weight:bold; }
+        .container { max-width:900px; margin:auto; padding:20px; }
+        .stats { display:flex; justify-content:space-around; margin-bottom:30px; }
+        .card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); flex:1; text-align:center; margin:0 10px; }
+        .activities { background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+        ul { list-style:none; padding:0; }
+        li { margin:10px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gamify Dashboard</h1>
+        <a href="{% url 'logout' %}" style="color:#fff; text-decoration:none; float:right; margin-right:20px;">Logout</a>
+    </header>
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'leaderboard' %}">Leaderboard</a>
+    </nav>
+    <div class="container">
+        <div class="stats">
+            <div class="card">
+                <h2>{{ lessons_completed }}</h2>
+                <p>Lessons Completed</p>
+            </div>
+            <div class="card">
+                <h2>{{ tokens }}</h2>
+                <p>Sharp Tokens</p>
+            </div>
+            <div class="card">
+                <h2>{{ streak_days }}</h2>
+                <p>Streak Days</p>
+            </div>
+        </div>
+        <div class="activities">
+            <h3>Recent Activities</h3>
+            <ul>
+                {% for activity in recent_activities %}
+                    <li>{{ activity }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
+

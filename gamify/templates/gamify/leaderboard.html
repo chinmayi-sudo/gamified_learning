@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard - Gamify</title>
+    <style>
+        body { font-family: Arial; margin:0; padding:0; background:#f4f6f8; }
+        header { background:#4CAF50; color:#fff; padding:20px; text-align:center; }
+        nav { display:flex; justify-content:center; gap:20px; margin:20px 0; }
+        nav a { text-decoration:none; color:#4CAF50; font-weight:bold; }
+        .container { max-width:600px; margin:auto; padding:20px; background:#fff; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+        table { width:100%; border-collapse: collapse; }
+        th, td { padding:10px; border-bottom:1px solid #ddd; text-align:left; }
+        th { background:#f0f0f0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Leaderboard</h1>
+        <a href="{% url 'logout' %}" style="color:#fff; text-decoration:none; float:right; margin-right:20px;">Logout</a>
+    </header>
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'leaderboard' %}">Leaderboard</a>
+    </nav>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Username</th>
+                    <th>Tokens</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in leaderboard %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.tokens }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

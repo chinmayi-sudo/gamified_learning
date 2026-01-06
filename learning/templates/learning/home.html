@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{% static 'learning/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+    <h1>Welcome, {{ request.user.username }}</h1>
+
+    <!-- Cards -->
+    <div class="cards">
+        <div class="card">
+            <p>Total Points</p>
+            <h2>120</h2>
+        </div>
+        <div class="card">
+            <p>Your Rank</p>
+            <h2>3</h2>
+        </div>
+        <div class="card">
+            <p>Completed Lessons</p>
+            <h2>0</h2>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="section">
+        <h2>Leaderboard</h2>
+        <ul>
+            <li>🥇 User1 — 300</li>
+            <li>🥈 User2 — 250</li>
+            <li>🥉 You — 120</li>
+        </ul>
+    </div>
+
+    <!-- Lessons -->
+    <div class="section">
+        <h2>Lessons</h2>
+        <p>No lessons available</p>
+    </div>
+</div>
+
+</body>
+</html>
